@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Upload Medical Report</title>
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/imageprocess.css">
+</head>
+
+<body>
+
+  <header class="header">
+    <a href="index.html" style="text-decoration: none; color: inherit;">
+      <h1 class="logo" style="cursor: pointer;">PreTermCare</h1>
+    </a>
+  </header>
+
+  <main class="main">
+    <section class="upload-card">
+
+      <div class="upload-icon">📄</div>
+
+      <h2>Upload Medical Report</h2>
+      <p class="subtitle">
+        Upload your pregnancy medical report and the system will automatically extract values and fill the prediction form for you.
+      </p>
+
+      <div class="info-box">
+        <b>Steps:</b>
+        <ul>
+          <li>Upload clear report image</li>
+          <li>Wait for automatic extraction</li>
+          <li>Review extracted data</li>
+          <li>Submit prediction form</li>
+        </ul>
+      </div>
+
+      <form id="imageForm">
+        <input type="file" id="imageInput" accept="image/*" required />
+        <button type="submit">Extract Report Data & Fill</button>
+      </form>
+
+      <div id="loader">
+        ⏳ Extracting report data...
+      </div>
+
+      <p class="note">
+        Your data is processed securely and not stored.
+      </p>
+
+    </section>
+  </main>
+
+  <script src="js/imageprocess.js"></script>
+</body>
+</html>

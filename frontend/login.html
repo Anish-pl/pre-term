@@ -1,12 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
+<<<<<<< HEAD
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Login - Birth Risk Predictor</title>
     <link rel="stylesheet" href="css/login.css">
+=======
+  <title>Login</title>
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/login.css">
+>>>>>>> upstream/main
 </head>
+
 <body>
+<<<<<<< HEAD
   <div class="animated-bg">
     <div class="orb orb1"></div>
     <div class="orb orb2"></div>
@@ -104,6 +113,66 @@
       particle.style.animationDelay = Math.random() * 3 + 's';
       particlesContainer.appendChild(particle);
     }
+=======
+
+
+  <header class="header">
+    <a href="index.html" style="text-decoration: none; color: inherit;">
+      <h1 class="logo" style="cursor: pointer;">PreTermCare</h1>
+    </a>
+
+    <nav id="navMenu" class="nav">
+      <a href="index.html">Home</a>
+      <a href="signup.html">Sign Up</a>
+    </nav>
+  </header>
+
+  <main class="main">
+    <div class="container">
+      <h2>Login</h2>
+
+      <form id="loginForm">
+        <input type="email" id="email" placeholder="Email" required>
+        <input type="password" id="password" placeholder="Password" required>
+        <button type="submit">Login</button>
+      </form>
+      <p id="message"></p>
+      <p>Don't have an account? <a href="signup.html">Signup</a></p>
+      <p><a href="forgot.html">Forgot password?</a></p>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+
+      try {
+        const res = await fetch("http://localhost:5000/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password })
+        });
+
+        const data = await res.json();
+        const msg = data.message || (res.ok ? "Login successful" : "Login failed");
+        message.textContent = msg;
+        message.style.color = res.ok ? "green" : "red"
+        alert(data.message);
+
+        if (res.ok) {
+          localStorage.setItem("loggedInUser", email);
+          window.location.href = "index.html";
+        }
+      } catch (err) {
+        console.error("Login error:", err);
+        alert("Something went wrong.");
+      }
+    });
+  </script>
+>>>>>>> upstream/main
 
     // Parallax effect on mouse move
     document.addEventListener('mousemove', (e) => {
@@ -147,4 +216,8 @@
     });
   </script>
 </body>
+<<<<<<< HEAD
+=======
+
+>>>>>>> upstream/main
 </html>
