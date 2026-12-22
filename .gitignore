@@ -19,3 +19,6 @@ ml_api/venv/
 Thumbs.db
 
 .env
+# Jupyter checkpoint files
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
